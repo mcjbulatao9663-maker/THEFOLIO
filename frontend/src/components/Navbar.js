@@ -13,8 +13,8 @@ const Navbar = () => {
 
   return (
     <header className="navbar">
-      <div className="logo">☕ Coffee Shop Blog</div>
       <nav>
+        <div className="logo">💜 BTS Merch Blog</div>
         <ul className="nav-menu">
           <li>
             <NavLink to="/home" className={({ isActive }) => (isActive ? "active" : "")}>

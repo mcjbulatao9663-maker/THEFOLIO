@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link} from "react-router-dom";
 import API from "../api/axios";
 import "../style.css";
 
@@ -39,33 +39,6 @@ function HomePage() {
 
   return (
     <div>
-      <header>
-        <div className="logo">💜 BTS Merch Blog</div>
-        <nav>
-          <ul className="nav-menu">
-            <li>
-              <NavLink to="/home" className={({ isActive }) => isActive ? "active" : ""}>
-                Home
-              </NavLink>
-            </li>
-            <li>
-              <NavLink to="/about" className={({ isActive }) => isActive ? "active" : ""}>
-                About
-              </NavLink>
-            </li>
-            <li>
-              <NavLink to="/contact" className={({ isActive }) => isActive ? "active" : ""}>
-                Contact
-              </NavLink>
-            </li>
-            <li>
-              <NavLink to="/register" className={({ isActive }) => isActive ? "active" : ""}>
-                Register
-              </NavLink>
-            </li>
-          </ul>
-        </nav>
-      </header>
 
       <section className="hero">
         <div className="hero-text">
@@ -113,20 +86,12 @@ function HomePage() {
             <div className="posts-grid">
               {/* Sample BTS merch cards */}
               <div className="post-card">
-                <img
-                  src="https://upload.wikimedia.org/wikipedia/en/3/3e/BTS_-_Map_of_the_Soul_Persona.png"
-                  alt="BTS Album"
-                />
                 <h3>Album Unboxing</h3>
                 <p>Exploring Map of the Soul: Persona and its inclusions.</p>
                 <small>By Army · April 5, 2026</small>
               </div>
 
               <div className="post-card">
-                <img
-                  src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Army_Bomb.jpg"
-                  alt="Army Bomb"
-                />
                 <h3>Army Bomb Guide</h3>
                 <p>How to use the BTS light stick at concerts.</p>
                 <small>By Army · April 1, 2026</small>
