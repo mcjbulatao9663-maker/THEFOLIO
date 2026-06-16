@@ -21,7 +21,7 @@ connectDB();
 // Allow React (port 3000) to call this server
 const allowedOrigins = [
   "http://localhost:3000",
-  "https://ricothefolio.netlify.app"
+  "https://machristhefolio.netlify.app"
 ];
 
 app.use(cors({

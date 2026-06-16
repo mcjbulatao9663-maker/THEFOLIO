@@ -1,31 +1,30 @@
 import React, { useEffect, useState } from "react";
-import { Link, NavLink } from 'react-router-dom';
-import API from '../api/axios';
+import { Link, NavLink } from "react-router-dom";
+import API from "../api/axios";
 import "../style.css";
-import heroImage from "../pic/h.jpg";
 
 function HomePage() {
   const [darkMode, setDarkMode] = useState(false);
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  // Fetch posts from backend
   useEffect(() => {
-    API.get('/posts')
-      .then(res => setPosts(res.data))
+    API.get("/posts")
+      .then((res) => setPosts(res.data))
       .finally(() => setLoading(false));
   }, []);
 
-  const toggleTheme = () => {
-    setDarkMode(!darkMode);
-  };
+  // Theme toggle
+  const toggleTheme = () => setDarkMode(!darkMode);
 
+  // Load saved theme
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme");
-    if (savedTheme === "dark") {
-      setDarkMode(true);
-    }
+    if (savedTheme === "dark") setDarkMode(true);
   }, []);
 
+  // Apply theme
   useEffect(() => {
     if (darkMode) {
       document.body.classList.add("dark-mode");
@@ -36,80 +35,121 @@ function HomePage() {
     }
   }, [darkMode]);
 
-  if (loading) return <p>Loading posts...</p>;
+  if (loading) return <p>Loading BTS merch posts...</p>;
 
   return (
     <div>
       <header>
-        <div className="logo">My Passion 💻</div>
+        <div className="logo">💜 BTS Merch Blog</div>
         <nav>
           <ul className="nav-menu">
-            <li><NavLink to="/home" className={({isActive}) => isActive ? "active" : ""}>Home</NavLink></li>
-            <li><NavLink to="/about" className={({isActive}) => isActive ? "active" : ""}>About</NavLink></li>
-            <li><NavLink to="/contact" className={({isActive}) => isActive ? "active" : ""}>Contact</NavLink></li>
-            <li><NavLink to="/register" className={({isActive}) => isActive ? "active" : ""}>Register</NavLink></li>
+            <li>
+              <NavLink to="/home" className={({ isActive }) => isActive ? "active" : ""}>
+                Home
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/about" className={({ isActive }) => isActive ? "active" : ""}>
+                About
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/contact" className={({ isActive }) => isActive ? "active" : ""}>
+                Contact
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/register" className={({ isActive }) => isActive ? "active" : ""}>
+                Register
+              </NavLink>
+            </li>
           </ul>
         </nav>
       </header>
 
       <section className="hero">
         <div className="hero-text">
-          <h1 style={{ textAlign: "center" }}>Welcome to My Portfolio</h1>
+          <h1 style={{ textAlign: "center" }}>Welcome to the ARMY Merch Hub</h1>
           <p style={{ textAlign: "center" }}>
-            Exploring my passion for Coding
+            Sharing BTS merch drops, collection tips, and fandom inspiration
           </p>
-        </div>
-
-        <div className="hero-image">
-          <img src={heroImage} alt="Featured topic" />
         </div>
       </section>
 
       <main>
         <div className="preview-container">
           <div className="preview">
-            <h2>About My Journey</h2>
-            <p>Learn how I got started with Coding and what inspires me.</p>
-            <a href="/about">Read More →</a>
+            <h2>About My BTS Journey</h2>
+            <p>Discover how I became an ARMY and started collecting merch.</p>
+            <Link to="/about">Read More →</Link>
           </div>
 
           <div className="preview">
-            <h2>Connect & Resources</h2>
-            <p>Find useful resources and ways to reach out.</p>
-            <a href="/contact">Explore →</a>
+            <h2>Connect & Share</h2>
+            <p>Find official BTS resources and ways to reach out.</p>
+            <Link to="/contact">Explore →</Link>
           </div>
 
           <div className="preview">
-            <h2>Join the Community</h2>
-            <p>Sign up to stay updated and share your interest.</p>
-            <a href="/register">Register →</a>
+            <h2>Join the ARMY Community</h2>
+            <p>Sign up to share your merch collections and concert experiences.</p>
+            <Link to="/register">Register →</Link>
           </div>
         </div>
 
         <section className="highlights">
-          <h2>Key Highlights</h2>
+          <h2>Merch Highlights</h2>
           <ul>
-            <li>Highlight 1 about Coding</li>
-            <li>Highlight 2 about W3Schools</li>
-            <li>Highlight 3 about Stack Overflow</li>
-            <li>Highlight 4 about FreeCodeCamp</li>
+            <li>Album unboxings and reviews</li>
+            <li>Army Bomb light stick guides</li>
+            <li>Photo card trading and collecting tips</li>
+            <li>Updates on official merch drops</li>
           </ul>
         </section>
 
-        <div className='home-page'>
+        <div className="home-page">
           <h2>Latest Posts</h2>
           {posts.length === 0 ? (
-            <p>No posts yet. Be the first to write one!</p>
+            <div className="posts-grid">
+              {/* Sample BTS merch cards */}
+              <div className="post-card">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/en/3/3e/BTS_-_Map_of_the_Soul_Persona.png"
+                  alt="BTS Album"
+                />
+                <h3>Album Unboxing</h3>
+                <p>Exploring Map of the Soul: Persona and its inclusions.</p>
+                <small>By Army · April 5, 2026</small>
+              </div>
+
+              <div className="post-card">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Army_Bomb.jpg"
+                  alt="Army Bomb"
+                />
+                <h3>Army Bomb Guide</h3>
+                <p>How to use the BTS light stick at concerts.</p>
+                <small>By Army · April 1, 2026</small>
+              </div>
+            </div>
           ) : (
-            <div className='posts-grid'>
-              {posts.map(post => (
-                <div key={post._id} className='post-card'>
+            <div className="posts-grid">
+              {posts.map((post) => (
+                <div key={post._id} className="post-card">
                   {post.image && (
-                    <img src={`http://localhost:5000/uploads/${post.image}`} alt={post.title} />
+                    <img
+                      src={`http://localhost:5000/uploads/${post.image}`}
+                      alt={post.title}
+                    />
                   )}
-                  <h3><Link to={`/posts/${post._id}`}>{post.title}</Link></h3>
+                  <h3>
+                    <Link to={`/posts/${post._id}`}>{post.title}</Link>
+                  </h3>
                   <p>{post.body.substring(0, 120)}...</p>
-                  <small>By {post.author?.name} · {new Date(post.createdAt).toLocaleDateString()}</small>
+                  <small>
+                    By {post.author?.name} ·{" "}
+                    {new Date(post.createdAt).toLocaleDateString()}
+                  </small>
                 </div>
               ))}
             </div>
@@ -122,8 +162,8 @@ function HomePage() {
       </button>
 
       <footer>
-        <p>Contact: email@example.com | Phone: (000) 000-0000</p>
-        <p>© 2026 My Passion Portfolio</p>
+        <p>Contact: army@example.com | Phone: (000) 000-0000</p>
+        <p>© 2026 BTS Merch Blog</p>
       </footer>
     </div>
   );

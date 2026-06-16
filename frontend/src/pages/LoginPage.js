@@ -2,12 +2,14 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+
 const LoginPage = () => {
   const [email, setEmail]       = useState('');
   const [password, setPassword] = useState('');
   const [error, setError]       = useState('');
   const { login } = useAuth();
   const navigate  = useNavigate();
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
@@ -19,20 +21,44 @@ const LoginPage = () => {
       setError(err.response?.data?.message || 'Login failed. Please try again.');
     }
   };
+
   return (
     <div className='login-page'>
-      <h2>Login to TheFolio</h2>
+      <header>
+        <div className="logo">💜 BTS Merch Blog</div>
+      </header>
+
+      <h2 className='font'>Login to ARMY Hub</h2>
       {error && <p className='error-msg'>{error}</p>}
+
       <form onSubmit={handleSubmit}>
-        <input type='email' placeholder='Email address'
-          value={email} onChange={e => setEmail(e.target.value)} required />
-        <input type='password' placeholder='Password'
-          value={password} onChange={e => setPassword(e.target.value)} required 
-/>
-        <button type='submit'>Login</button>
+        <input
+          type='email'
+          placeholder='Email address'
+          value={email}
+          onChange={e => setEmail(e.target.value)}
+          required
+        />
+        <input
+          type='password'
+          placeholder='Password'
+          value={password}
+          onChange={e => setPassword(e.target.value)}
+          required
+        />
+        <button type='submit' className='font'>Login</button>
       </form>
-      <p>Don't have an account? <Link to='/register'>Register here</Link></p>
+
+      <p className='font' style={{ paddingTop: 35 }}>
+        Don’t have an account? <Link to='/register'>Register here</Link>
+      </p>
+
+      <footer>
+        <p>Contact: army@example.com | Phone: (000) 000-0000</p>
+        <p>© 2026 BTS Merch Blog</p>
+      </footer>
     </div>
   );
 };
+
 export default LoginPage;

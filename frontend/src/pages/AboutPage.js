@@ -1,45 +1,31 @@
 import React, { useState, useEffect } from "react";
 import "../style.css";
-import img1 from "../pic/b.jpg";
-import img2 from "../pic/c.jpg";
-import { NavLink } from "react-router-dom";
-
 
 function AboutPage() {
   const quiz = [
     {
-      q: "Which symbol is used for single-line comments in JavaScript?",
-      a: ["//", "/*", "#", "<!--"],
+      q: "Which BTS album introduced the hit 'Boy With Luv'?",
+      a: ["Map of the Soul: Persona", "BE", "Love Yourself: Answer", "Wings"],
       correct: 0
     },
     {
-      q: "What does '===' check in JavaScript?",
-      a: [
-        "Equality of values only",
-        "Equality of values and type",
-        "Assignment of values",
-        "Comparison of memory addresses"
-      ],
+      q: "What is official BTS fandom called?",
+      a: ["Blink", "Army", "Stay", "Carat"],
       correct: 1
     },
     {
-      q: "Which keyword is used to declare a constant in JavaScript?",
-      a: ["var", "let", "const", "static"],
-      correct: 2
+      q: "Which merch item is iconic for BTS concerts?",
+      a: ["Army Bomb light stick", "Photo cards", "Posters", "All of the above"],
+      correct: 3
     },
     {
-      q: "In C programming, which function is used to print output?",
-      a: ["print()", "printf()", "cout <<", "System.out.println()"],
-      correct: 1
+      q: "Which member is known as 'Golden Maknae'?",
+      a: ["Jungkook", "Jimin", "V", "RM"],
+      correct: 0
     },
     {
-      q: "What does CSS stand for?",
-      a: [
-        "Cascading Style Sheets",
-        "Creative Style Syntax",
-        "Computer Styled Sections",
-        "Colorful Style System"
-      ],
+      q: "Where did BTS debut in 2013?",
+      a: ["Seoul, South Korea", "Tokyo, Japan", "Los Angeles, USA", "Busan, South Korea"],
       correct: 0
     }
   ];
@@ -57,13 +43,9 @@ function AboutPage() {
       alert("Please select an answer!");
       return;
     }
-
-    if (selected === current.correct) {
-      setScore(score + 1);
-    }
+    if (selected === current.correct) setScore(score + 1);
 
     const next = index + 1;
-
     if (next < quiz.length) {
       setIndex(next);
       setSelected(null);
@@ -79,9 +61,7 @@ function AboutPage() {
     setFinished(false);
   };
 
-  const toggleTheme = () => {
-    setDarkMode(!darkMode);
-  };
+  const toggleTheme = () => setDarkMode(!darkMode);
 
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme");
@@ -101,50 +81,33 @@ function AboutPage() {
   return (
     <div>
       <header>
-        <div className="logo">My Passion 🖥️</div>
-        <nav>
-          <ul className="nav-menu">
-            <li><NavLink to="/home" className={({isActive}) => isActive ? "active" : ""}>Home</NavLink></li>
-            <li><NavLink to="/about" className={({isActive}) => isActive ? "active" : ""}>About</NavLink></li>
-            <li><NavLink to="/contact" className={({isActive}) => isActive ? "active" : ""}>Contact</NavLink></li>
-            <li><NavLink to="/register" className={({isActive}) => isActive ? "active" : ""}>Register</NavLink></li>
-          </ul>
-        </nav>
+        <div className="logo">💜 BTS Merch Blog</div>
       </header>
 
       <main>
         <section className="about-section">
-          <h2 style={{ textAlign: "center" }}>What I Love About Coding</h2>
+          <h2 style={{ textAlign: "center" }}>Why I Love BTS Merch</h2>
           <p>
-            I love coding because it turns ideas into reality. Each bug
-            challenges me to think deeper, and every solution feels rewarding.
-            It’s a mix of logic and creativity.
+            BTS merch is more than collectibles—it’s a way to connect with the fandom, celebrate milestones, and carry a piece of the group’s journey. From light sticks to photo cards, every item holds meaning.
           </p>
-          <img src={img1} alt="coding topic" />
         </section>
 
         <section className="about-section">
-          <h2 style={{ textAlign: "center" }}>My Journey with Coding</h2>
-
+          <h2 style={{ textAlign: "center" }}>My BTS Merch Journey</h2>
           <p>
-            Since first year, I want to explore different aspects of coding,
-            from beginner steps to advanced projects.
+            I started with posters and photo cards, then collected albums and the iconic Army Bomb. Over time, merch became my passion and a way to share BTS love with fellow ARMYs worldwide.
           </p>
-
           <ol>
-            <li>Learn basic programming concepts</li>
-            <li>Start web development basics: HTML, CSS</li>
-            <li>Understand debugging and error handling</li>
-            <li>Explore numerical analysis and math in CS</li>
-            <li>Reflect on coding as part of career vision</li>
+            <li>Bought my first BTS album</li>
+            <li>Collected limited edition photo cards</li>
+            <li>Attended concerts with the Army Bomb</li>
+            <li>Joined merch drops online</li>
+            <li>Dreamed of building this BTS merch blog</li>
           </ol>
-
-          <img src={img2} alt="coding journey" />
         </section>
 
         <blockquote style={{ textAlign: "center" }}>
-          “Everybody in this country should learn to program a computer,
-          because it teaches you how to think.” – Steve Jobs
+          “Purple is the last color of the rainbow. Purple means I will trust and love you for a long time.” – V (Kim Taehyung)
         </blockquote>
       </main>
 
@@ -152,7 +115,6 @@ function AboutPage() {
         {!finished ? (
           <>
             <h2>{current.q}</h2>
-
             {current.a.map((option, i) => (
               <div className="choice" key={i}>
                 <input
@@ -164,7 +126,6 @@ function AboutPage() {
                 <label>{option}</label>
               </div>
             ))}
-
             <button onClick={nextQuestion}>Next</button>
           </>
         ) : (
@@ -183,8 +144,8 @@ function AboutPage() {
       </button>
 
       <footer>
-        <p>Contact: email@example.com | Phone: (000) 000-0000</p>
-        <p>© 2026 My Passion Portfolio</p>
+        <p>Contact: army@example.com | Phone: (000) 000-0000</p>
+        <p>© 2026 BTS Merch Blog</p>
       </footer>
     </div>
   );

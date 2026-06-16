@@ -13,25 +13,21 @@ function ContactPage() {
     e.preventDefault();
 
     if (name.trim() && email.trim() && message.trim()) {
-      setMsg("✅ Registration successful!");
+      setMsg("✅ Message sent successfully!");
       setName("");
       setEmail("");
       setMessage("");
     } else {
       setMsg("❌ Please complete all fields.");
-      alert("Error: Please fill in all required fields before registering.");
+      alert("Error: Please fill in all required fields before submitting.");
     }
   };
 
-  const toggleTheme = () => {
-    setDarkMode(!darkMode);
-  };
+  const toggleTheme = () => setDarkMode(!darkMode);
 
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme");
-    if (savedTheme === "dark") {
-      setDarkMode(true);
-    }
+    if (savedTheme === "dark") setDarkMode(true);
   }, []);
 
   useEffect(() => {
@@ -47,8 +43,7 @@ function ContactPage() {
   return (
     <div>
       <header>
-        <div className="logo">My Passion 🖥️</div>
-
+        <div className="logo">💜 BTS Merch Blog</div>
         <nav>
           <ul className="nav-menu">
             <li><NavLink to="/home" className={({isActive}) => isActive ? "active" : ""}>Home</NavLink></li>
@@ -60,11 +55,10 @@ function ContactPage() {
       </header>
 
       <main className="contact-form">
-
-        <h2>Create Your Account</h2>
+        <h2>Get in Touch</h2>
+        <p>Want to share your BTS merch collection, ask about drops, or connect with fellow ARMY? Fill out the form below!</p>
 
         <form onSubmit={handleSubmit}>
-
           <label>Full Name</label>
           <input
             type="text"
@@ -79,29 +73,22 @@ function ContactPage() {
             onChange={(e) => setEmail(e.target.value)}
           />
 
-          <label>Message</label>
-          <input
-            type="text"
+          <label>Your Message</label>
+          <textarea
             value={message}
             onChange={(e) => setMessage(e.target.value)}
           />
 
-          <p
-            style={{
-              color: msg.includes("successful") ? "green" : "red"
-            }}
-          >
+          <p style={{ color: msg.includes("successfully") ? "green" : "red" }}>
             {msg}
           </p>
 
-          <input type="submit" value="Register" id="newcolor" />
-
+          <input type="submit" value="Send Message" id="newcolor" />
         </form>
       </main>
 
       <section className="resources">
-        <h2>Useful Resources</h2>
-
+        <h2>BTS Merch Resources</h2>
         <table>
           <thead>
             <tr>
@@ -109,30 +96,18 @@ function ContactPage() {
               <th>Description</th>
             </tr>
           </thead>
-
           <tbody>
             <tr>
-              <td>W3Schools</td>
-              <td>
-                Introductory guide to coding basics (HTML, CSS, JavaScript,
-                Python, etc.)
-              </td>
+              <td>Weverse Shop</td>
+              <td>Official BTS merch store for albums, light sticks, and limited drops.</td>
             </tr>
-
             <tr>
-              <td>Stack Overflow</td>
-              <td>
-                Community forum where coding enthusiasts ask questions,
-                share solutions, and learn collaboratively.
-              </td>
+              <td>HYBE Merch</td>
+              <td>Exclusive collections and collaboration items from HYBE Labels.</td>
             </tr>
-
             <tr>
-              <td>FreeCodeCamp</td>
-              <td>
-                Advanced tutorials and hands-on projects to practice coding
-                skills and build real applications.
-              </td>
+              <td>Ktown4u</td>
+              <td>Global K-pop retailer offering BTS albums, posters, and photo cards.</td>
             </tr>
           </tbody>
         </table>
@@ -140,9 +115,8 @@ function ContactPage() {
 
       <section className="map">
         <h2>Find Us</h2>
-
         <iframe
-          src="https://maps.google.com/maps?q=New%20York&t=&z=13&ie=UTF8&iwloc=&output=embed"
+          src="https://maps.google.com/maps?q=HYBE%20Building%20Seoul&t=&z=13&ie=UTF8&iwloc=&output=embed"
           width="100%"
           height="300"
           title="map"
@@ -151,33 +125,10 @@ function ContactPage() {
 
       <section className="external-links">
         <h2>Explore More</h2>
-
         <ul>
-          <li>
-            <a href="https://www.w3schools.com/" target="_blank" rel="noreferrer">
-              Official W3Schools Website
-            </a>
-          </li>
-
-          <li>
-            <a
-              href="https://www.freecodecamp.org/learn/2022/responsive-web-design/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Educational Resource
-            </a>
-          </li>
-
-          <li>
-            <a
-              href="https://stackoverflow.com/questions"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Community Hub
-            </a>
-          </li>
+          <li><a href="https://weverseshop.io/" target="_blank" rel="noreferrer">Weverse Shop</a></li>
+          <li><a href="https://ibighit.com/bts/eng/" target="_blank" rel="noreferrer">BTS Official Site</a></li>
+          <li><a href="https://www.ktown4u.com/" target="_blank" rel="noreferrer">Ktown4u</a></li>
         </ul>
       </section>
 
@@ -186,8 +137,8 @@ function ContactPage() {
       </button>
 
       <footer>
-        <p>Contact: email@example.com | Phone: (000) 000-0000</p>
-        <p>© 2026 My Passion Portfolio</p>
+        <p>Contact: army@example.com | Phone: (000) 000-0000</p>
+        <p>© 2026 BTS Merch Blog</p>
       </footer>
     </div>
   );
